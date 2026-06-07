@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   POSTERN DESIGN SYSTEM — semantic tokens
+   Utilities (bg-surface, text-fg, border-border, text-method-get, …) map
+   to CSS custom properties that are re-pointed per theme below. Change a
+   value in one place; the whole product follows.
+   ===================================================================== */
+@theme inline {
+  /* Surfaces */
+  --color-app: var(--p-app);
+  --color-surface: var(--p-surface);
+  --color-raised: var(--p-raised);
+  --color-input: var(--p-input);
+  --color-overlay: var(--p-overlay);
+
+  /* Borders */
+  --color-border: var(--p-border);
+  --color-strong: var(--p-border-strong);
+
+  /* Text */
+  --color-fg: var(--p-fg);
+  --color-muted: var(--p-muted);
+  --color-subtle: var(--p-subtle);
+  --color-faint: var(--p-faint);
+
+  /* Accent / brand */
+  --color-accent: var(--p-accent);
+  --color-accent-hover: var(--p-accent-hover);
+  --color-accent-fg: var(--p-accent-fg);
+  --color-accent-text: var(--p-accent-text);
+  --color-teal: var(--p-teal);
+
+  /* Semantic states */
+  --color-success: var(--p-success);
+  --color-warning: var(--p-warning);
+  --color-error: var(--p-error);
+  --color-info: var(--p-info);
+
+  /* HTTP method accents */
+  --color-method-get: var(--p-get);
+  --color-method-post: var(--p-post);
+  --color-method-put: var(--p-put);
+  --color-method-delete: var(--p-delete);
+  --color-method-patch: var(--p-patch);
+  --color-method-default: var(--p-default);
+}
+
+/* ---------- DARK (default) ---------- */
+:root,
+[data-theme="dark"] {
+  --p-app: #020617;
+  --p-surface: #0f172a;
+  --p-raised: #1e293b;
+  --p-input: #020617;
+  --p-overlay: rgba(2, 6, 23, 0.8);
+
+  --p-border: #1e293b;
+  --p-border-strong: #334155;
+
+  --p-fg: #e2e8f0;
+  --p-muted: #94a3b8;
+  --p-subtle: #64748b;
+  --p-faint: #475569;
+
+  --p-accent: #4f46e5;
+  --p-accent-hover: #6366f1;
+  --p-accent-fg: #ffffff;
+  --p-accent-text: #818cf8;
+  --p-teal: #2dd4bf;
+
+  --p-success: #34d399;
+  --p-warning: #fbbf24;
+  --p-error: #fb7185;
+  --p-info: #60a5fa;
+
+  --p-get: #34d399;
+  --p-post: #fbbf24;
+  --p-put: #60a5fa;
+  --p-delete: #fb7185;
+  --p-patch: #c084fc;
+  --p-default: #94a3b8;
+
+  color-scheme: dark;
+}
+
+/* ---------- LIGHT ---------- */
+[data-theme="light"] {
+  --p-app: #f1f5f9;
+  --p-surface: #ffffff;
+  --p-raised: #f1f5f9;
+  --p-input: #ffffff;
+  --p-overlay: rgba(15, 23, 42, 0.4);
+
+  --p-border: #e2e8f0;
+  --p-border-strong: #cbd5e1;
+
+  --p-fg: #0f172a;
+  --p-muted: #475569;
+  --p-subtle: #64748b;
+  --p-faint: #94a3b8;
+
+  --p-accent: #4f46e5;
+  --p-accent-hover: #4338ca;
+  --p-accent-fg: #ffffff;
+  --p-accent-text: #4f46e5;
+  --p-teal: #0d9488;
+
+  --p-success: #059669;
+  --p-warning: #d97706;
+  --p-error: #e11d48;
+  --p-info: #2563eb;
+
+  --p-get: #059669;
+  --p-post: #d97706;
+  --p-put: #2563eb;
+  --p-delete: #e11d48;
+  --p-patch: #9333ea;
+  --p-default: #475569;
+
+  color-scheme: light;
+}
+
+/* ---------- HIGH CONTRAST ---------- */
+[data-theme="hc"] {
+  --p-app: #000000;
+  --p-surface: #0a0a0a;
+  --p-raised: #1a1a1a;
+  --p-input: #000000;
+  --p-overlay: rgba(0, 0, 0, 0.9);
+
+  --p-border: #5a5a5a;
+  --p-border-strong: #8a8a8a;
+
+  --p-fg: #ffffff;
+  --p-muted: #e6e6e6;
+  --p-subtle: #c4c4c4;
+  --p-faint: #a0a0a0;
+
+  --p-accent: #ffd400;
+  --p-accent-hover: #ffe34d;
+  --p-accent-fg: #000000;
+  --p-accent-text: #ffd400;
+  --p-teal: #00e5cc;
+
+  --p-success: #00e676;
+  --p-warning: #ffd400;
+  --p-error: #ff5252;
+  --p-info: #40c4ff;
+
+  --p-get: #00e676;
+  --p-post: #ffb300;
+  --p-put: #40c4ff;
+  --p-delete: #ff5252;
+  --p-patch: #e040fb;
+  --p-default: #ffffff;
+
+  color-scheme: dark;
+}
+
+/* ---------- Base document ---------- */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-app);
+  color: var(--color-fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+input, select, textarea {
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+select {
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+}
+
+/* Keyboard-first: always-visible focus ring tied to the accent token */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Scrollbars ---------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--color-strong) 60%, transparent);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-strong);
+}
+
+/* ---------- Search highlight ---------- */
+mark {
+  border-radius: 2px;
+}
+
+/* ---------- Glassmorphism panel ---------- */
+.glass-panel {
+  background: color-mix(in oklab, var(--color-surface) 70%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+}
+
+/* ---------- Motion ---------- */
+.animate-fade-in {
+  animation: fadeIn 0.18s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(2px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.14s ease-out;
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
